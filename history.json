@@ -1,6 +1,284 @@
 {
-  "generatedAt": "2026-11-20T20:53:26Z",
+  "generatedAt": "2026-12-19T07:19:06Z",
   "versions": [
+    {
+      "version": "2026.12.19.1516",
+      "buildNumber": "19",
+      "title": "Release 2026.12.19.1516 (build 19)",
+      "publishedAt": "2026-12-19T07:19:06Z",
+      "summary": [
+        "🚀 **Agent access got a big glow-up:** Local Access and Remote Access are now separate in Agent settings, plus OAuth sign-in landed for remote agent access. Extra bonus: the Funnel host placeholder is now a clearer example, so setup is less oink-ward.",
+        "🐷 **Quests MCP server now has HTTP mode:** there’s a new HTTP option with a secret-path proof of concept, paving the way for smoother integrations.",
+        "✨ **M11 and logging UX got a major polish pass:** stage board flow, Awaiting Review naming, blocked/claimed status behavior, Touched By handling, and note/log formats were tightened up across tools so everything reads cleaner and behaves more consistently.",
+        "🔗 **Folder links and source-specific behavior were clarified:** file:// folder links now have well-defined behavior across Things, Craft, and Linear, including clickable links in Things and better round-tripping/verifying through each connector.",
+        "📋 **Claims and board workflow are much more explicit:** claims now use short claim codes, only the claimant can end their claim, and the docs now settle how blocked states, review stages, and agent ownership should work.",
+        "🎨 **The stage board got a visual upgrade:** new prototype work added clearer headers, stage zoom, context containers, dimmed external cards, and sparkly borders for agent-held cards — a real pig-ture-perfect improvement!"
+      ],
+      "entries": [
+        {
+          "category": "Added",
+          "text": "feat: separate Local Access and Remote Access in Agents settings (BUN-378)"
+        },
+        {
+          "category": "Added",
+          "text": "feat: OAuth sign-in for remote agent access (BUN-378)"
+        },
+        {
+          "category": "Added",
+          "text": "feat: HTTP mode for the Quests MCP server, secret-path proof of concept (BUN-378)"
+        },
+        {
+          "category": "Added",
+          "text": "feat(playground): no holder chips; dim External cards (BUN-365)"
+        },
+        {
+          "category": "Added",
+          "text": "feat(playground): spark border for agent-held cards (BUN-365)"
+        },
+        {
+          "category": "Added",
+          "text": "feat(playground): stage board categories, readable headers, stage zoom (BUN-365)"
+        },
+        {
+          "category": "Added",
+          "text": "feat(playground): stage columns hold per-context containers (BUN-365)"
+        },
+        {
+          "category": "Added",
+          "text": "feat(playground): float stage board cards, small context tabs (BUN-365)"
+        },
+        {
+          "category": "Added",
+          "text": "feat(playground): bring the board's look to the stage board (BUN-365)"
+        },
+        {
+          "category": "Added",
+          "text": "feat(playground): stage board prototype (BUN-365)"
+        },
+        {
+          "category": "Fixed",
+          "text": "fix: make the Funnel host name placeholder an obvious example (BUN-378)"
+        },
+        {
+          "category": "Fixed",
+          "text": "fix(things): keep Things projects off the board (BUN-372)"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: record the OAuth spike results and settle the design (BUN-378)"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: propose the OAuth design for the one connector (BUN-378)"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: decide on one Funnel connector for all agents, after OAuth (BUN-378)"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: propose Workstream and Attention Signal; reopen chat-link removal"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: record plan to host Quests core on the NAS once Things has an API/MCP"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: note the planned agent CLI in SPEC §17.7 (BUN-375)"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: the quest panel comes from M11.10; M11.9 fills it"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: claims carry a short claim code that identifies the claimant"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: only the claimant ends its claim through the agent tools"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: settle M11 open questions: claimants, board blocking, panel timing, Craft tag in M11.2"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: fix two contradictions found by the M11 ticket sync"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: Log headings and claims use the agent's app name"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: drop chat links from notes; entries name their agent in the heading"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: sign-off line, no Linear headings, descriptions editable everywhere"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: Log format renders fine in Things, Craft and Linear"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: Linear Folder: first line survives a user edit"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: Log format verified through the app's Craft REST and Linear GraphQL calls"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: trim the Log Format spike notes to what the parsers need"
+        },
+        {
+          "category": "Internal",
+          "text": "Revert \"docs: Linear's editor rewrites file:// URLs in descriptions\""
+        },
+        {
+          "category": "Internal",
+          "text": "docs: Linear's editor rewrites file:// URLs in descriptions"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: Things Folder line is a bare file:// URL (BUN-348)"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: file:// folder links are clickable only in Things (BUN-348)"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: Craft and Linear Log format spikes through the connectors"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: Log emphasis is plain Markdown bold for significant details"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: Log entries use # Log, ## date · Provider headings and a Chat: last bullet"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: list the file:// folder link checks (BUN-348)"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: Things M11.9 notes format round-trips through AppleScript"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: Linear blocked-by issues show on the board as Blocked"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: Awaiting Review replaces the Underway marker in every source"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: fix cross-session inconsistencies in the M11 docs"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: working folder is the description's first line in every source"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: keep notes, refined: description/Log split, one entry per chat"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: Blocked date is an optional Another Day date; drop check-back date"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: Touched By on cards, one name per vendor, markers set up by hand"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: Craft Touched By uses bare agent-name tags"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: Things tags in Title Case to match the source"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: claims live in Quests; Blocked becomes a flag; add Touched By"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: rename the To Review stage to Awaiting Review"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: Craft tags confirmed against the REST API"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: Craft stage and holder tags from the MCP spike"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: coloured status marks in the concept matrix"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: one concept × source matrix; External holder becomes Blocked"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: merge verified checkpoints instead of whole milestones"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: agent-agnostic branch naming"
+        },
+        {
+          "category": "Internal",
+          "text": "docs(m11): stage board is the target board; set the M11 build order"
+        },
+        {
+          "category": "Internal",
+          "text": "docs(m11): To Review stage, stage board prototype, notes removal"
+        },
+        {
+          "category": "Internal",
+          "text": "docs(m11): final names for holders and Cancelled (BUN-356)"
+        },
+        {
+          "category": "Internal",
+          "text": "docs(m11): defer proactive prep until after M11 (BUN-356, BUN-364)"
+        },
+        {
+          "category": "Internal",
+          "text": "docs(m11): leaving the pool signals prep is done (BUN-356)"
+        },
+        {
+          "category": "Internal",
+          "text": "docs(m11): agents complete or cancel only on the user's word (BUN-356)"
+        },
+        {
+          "category": "Internal",
+          "text": "docs(m11): stage changes only on an explicit start (BUN-356)"
+        },
+        {
+          "category": "Internal",
+          "text": "docs(m11): record the agent-first direction (BUN-356)"
+        },
+        {
+          "category": "Internal",
+          "text": "chore(release): v2026.11.21-0445 (build 18)"
+        }
+      ],
+      "downloadURLString": "https://github.com/jonzhan/quests-releases/releases/download/v2026.12.19-1516/Quests-2026.12.19.1516.zip",
+      "sparkleSignature": "CpFOzG7xQY2IXhE+qiH3KARCAXbC7C1B4jp/5sgThBv1OYB2G/tPAXENrm5Q86i84ni4T1SAt3rSMZmReQhNBA=="
+    },
     {
       "version": "2026.11.21.0445",
       "buildNumber": "18",

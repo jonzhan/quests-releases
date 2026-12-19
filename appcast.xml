@@ -5,7 +5,89 @@
     <link>https://github.com/jonzhan/quests-releases/releases</link>
     <description>Quests release updates</description>
     <language>en</language>
-    <pubDate>Fri, 20 Nov 2026 20:53:26 +0000</pubDate>
+    <pubDate>Sat, 19 Dec 2026 07:19:06 +0000</pubDate>
+    <item>
+      <title>Release 2026.12.19.1516 (build 19)</title>
+      <pubDate>Sat, 19 Dec 2026 07:19:06 +0800</pubDate>
+      <description><![CDATA[<h3>Summary</h3>
+<ul>
+<li>🚀 **Agent access got a big glow-up:** Local Access and Remote Access are now separate in Agent settings, plus OAuth sign-in landed for remote agent access. Extra bonus: the Funnel host placeholder is now a clearer example, so setup is less oink-ward.</li>
+<li>🐷 **Quests MCP server now has HTTP mode:** there’s a new HTTP option with a secret-path proof of concept, paving the way for smoother integrations.</li>
+<li>✨ **M11 and logging UX got a major polish pass:** stage board flow, Awaiting Review naming, blocked/claimed status behavior, Touched By handling, and note/log formats were tightened up across tools so everything reads cleaner and behaves more consistently.</li>
+<li>🔗 **Folder links and source-specific behavior were clarified:** file:// folder links now have well-defined behavior across Things, Craft, and Linear, including clickable links in Things and better round-tripping/verifying through each connector.</li>
+<li>📋 **Claims and board workflow are much more explicit:** claims now use short claim codes, only the claimant can end their claim, and the docs now settle how blocked states, review stages, and agent ownership should work.</li>
+<li>🎨 **The stage board got a visual upgrade:** new prototype work added clearer headers, stage zoom, context containers, dimmed external cards, and sparkly borders for agent-held cards — a real pig-ture-perfect improvement!</li>
+</ul>
+<h3>Details</h3>
+<ul>
+<li><strong>[Added]</strong> feat: separate Local Access and Remote Access in Agents settings (BUN-378)</li>
+<li><strong>[Added]</strong> feat: OAuth sign-in for remote agent access (BUN-378)</li>
+<li><strong>[Added]</strong> feat: HTTP mode for the Quests MCP server, secret-path proof of concept (BUN-378)</li>
+<li><strong>[Added]</strong> feat(playground): no holder chips; dim External cards (BUN-365)</li>
+<li><strong>[Added]</strong> feat(playground): spark border for agent-held cards (BUN-365)</li>
+<li><strong>[Added]</strong> feat(playground): stage board categories, readable headers, stage zoom (BUN-365)</li>
+<li><strong>[Added]</strong> feat(playground): stage columns hold per-context containers (BUN-365)</li>
+<li><strong>[Added]</strong> feat(playground): float stage board cards, small context tabs (BUN-365)</li>
+<li><strong>[Added]</strong> feat(playground): bring the board&#39;s look to the stage board (BUN-365)</li>
+<li><strong>[Added]</strong> feat(playground): stage board prototype (BUN-365)</li>
+<li><strong>[Fixed]</strong> fix: make the Funnel host name placeholder an obvious example (BUN-378)</li>
+<li><strong>[Fixed]</strong> fix(things): keep Things projects off the board (BUN-372)</li>
+<li><strong>[Internal]</strong> docs: record the OAuth spike results and settle the design (BUN-378)</li>
+<li><strong>[Internal]</strong> docs: propose the OAuth design for the one connector (BUN-378)</li>
+<li><strong>[Internal]</strong> docs: decide on one Funnel connector for all agents, after OAuth (BUN-378)</li>
+<li><strong>[Internal]</strong> docs: propose Workstream and Attention Signal; reopen chat-link removal</li>
+<li><strong>[Internal]</strong> docs: record plan to host Quests core on the NAS once Things has an API/MCP</li>
+<li><strong>[Internal]</strong> docs: note the planned agent CLI in SPEC §17.7 (BUN-375)</li>
+<li><strong>[Internal]</strong> docs: the quest panel comes from M11.10; M11.9 fills it</li>
+<li><strong>[Internal]</strong> docs: claims carry a short claim code that identifies the claimant</li>
+<li><strong>[Internal]</strong> docs: only the claimant ends its claim through the agent tools</li>
+<li><strong>[Internal]</strong> docs: settle M11 open questions: claimants, board blocking, panel timing, Craft tag in M11.2</li>
+<li><strong>[Internal]</strong> docs: fix two contradictions found by the M11 ticket sync</li>
+<li><strong>[Internal]</strong> docs: Log headings and claims use the agent&#39;s app name</li>
+<li><strong>[Internal]</strong> docs: drop chat links from notes; entries name their agent in the heading</li>
+<li><strong>[Internal]</strong> docs: sign-off line, no Linear headings, descriptions editable everywhere</li>
+<li><strong>[Internal]</strong> docs: Log format renders fine in Things, Craft and Linear</li>
+<li><strong>[Internal]</strong> docs: Linear Folder: first line survives a user edit</li>
+<li><strong>[Internal]</strong> docs: Log format verified through the app&#39;s Craft REST and Linear GraphQL calls</li>
+<li><strong>[Internal]</strong> docs: trim the Log Format spike notes to what the parsers need</li>
+<li><strong>[Internal]</strong> Revert &quot;docs: Linear&#39;s editor rewrites file:// URLs in descriptions&quot;</li>
+<li><strong>[Internal]</strong> docs: Linear&#39;s editor rewrites file:// URLs in descriptions</li>
+<li><strong>[Internal]</strong> docs: Things Folder line is a bare file:// URL (BUN-348)</li>
+<li><strong>[Internal]</strong> docs: file:// folder links are clickable only in Things (BUN-348)</li>
+<li><strong>[Internal]</strong> docs: Craft and Linear Log format spikes through the connectors</li>
+<li><strong>[Internal]</strong> docs: Log emphasis is plain Markdown bold for significant details</li>
+<li><strong>[Internal]</strong> docs: Log entries use # Log, ## date · Provider headings and a Chat: last bullet</li>
+<li><strong>[Internal]</strong> docs: list the file:// folder link checks (BUN-348)</li>
+<li><strong>[Internal]</strong> docs: Things M11.9 notes format round-trips through AppleScript</li>
+<li><strong>[Internal]</strong> docs: Linear blocked-by issues show on the board as Blocked</li>
+<li><strong>[Internal]</strong> docs: Awaiting Review replaces the Underway marker in every source</li>
+<li><strong>[Internal]</strong> docs: fix cross-session inconsistencies in the M11 docs</li>
+<li><strong>[Internal]</strong> docs: working folder is the description&#39;s first line in every source</li>
+<li><strong>[Internal]</strong> docs: keep notes, refined: description/Log split, one entry per chat</li>
+<li><strong>[Internal]</strong> docs: Blocked date is an optional Another Day date; drop check-back date</li>
+<li><strong>[Internal]</strong> docs: Touched By on cards, one name per vendor, markers set up by hand</li>
+<li><strong>[Internal]</strong> docs: Craft Touched By uses bare agent-name tags</li>
+<li><strong>[Internal]</strong> docs: Things tags in Title Case to match the source</li>
+<li><strong>[Internal]</strong> docs: claims live in Quests; Blocked becomes a flag; add Touched By</li>
+<li><strong>[Internal]</strong> docs: rename the To Review stage to Awaiting Review</li>
+<li><strong>[Internal]</strong> docs: Craft tags confirmed against the REST API</li>
+<li><strong>[Internal]</strong> docs: Craft stage and holder tags from the MCP spike</li>
+<li><strong>[Internal]</strong> docs: coloured status marks in the concept matrix</li>
+<li><strong>[Internal]</strong> docs: one concept × source matrix; External holder becomes Blocked</li>
+<li><strong>[Internal]</strong> docs: merge verified checkpoints instead of whole milestones</li>
+<li><strong>[Internal]</strong> docs: agent-agnostic branch naming</li>
+<li><strong>[Internal]</strong> docs(m11): stage board is the target board; set the M11 build order</li>
+<li><strong>[Internal]</strong> docs(m11): To Review stage, stage board prototype, notes removal</li>
+<li><strong>[Internal]</strong> docs(m11): final names for holders and Cancelled (BUN-356)</li>
+<li><strong>[Internal]</strong> docs(m11): defer proactive prep until after M11 (BUN-356, BUN-364)</li>
+<li><strong>[Internal]</strong> docs(m11): leaving the pool signals prep is done (BUN-356)</li>
+<li><strong>[Internal]</strong> docs(m11): agents complete or cancel only on the user&#39;s word (BUN-356)</li>
+<li><strong>[Internal]</strong> docs(m11): stage changes only on an explicit start (BUN-356)</li>
+<li><strong>[Internal]</strong> docs(m11): record the agent-first direction (BUN-356)</li>
+<li><strong>[Internal]</strong> chore(release): v2026.11.21-0445 (build 18)</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/jonzhan/quests-releases/releases/download/v2026.12.19-1516/Quests-2026.12.19.1516.zip" sparkle:version="19" sparkle:shortVersionString="2026.12.19.1516" sparkle:edSignature="CpFOzG7xQY2IXhE+qiH3KARCAXbC7C1B4jp/5sgThBv1OYB2G/tPAXENrm5Q86i84ni4T1SAt3rSMZmReQhNBA==" type="application/octet-stream"/>
+    </item>
     <item>
       <title>Release 2026.11.21.0445 (build 18)</title>
       <pubDate>Fri, 20 Nov 2026 20:53:26 +0800</pubDate>
