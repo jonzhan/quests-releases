@@ -1,6 +1,590 @@
 {
-  "generatedAt": "2026-12-19T07:19:06Z",
+  "generatedAt": "2026-12-22T09:56:42Z",
   "versions": [
+    {
+      "version": "2026.12.22.1754",
+      "buildNumber": "20",
+      "title": "Release 2026.12.22.1754 (build 20)",
+      "publishedAt": "2026-12-22T09:56:42Z",
+      "summary": [
+        "🐷✨ Quests got a big glow-up: clearer mission/dispatch terminology, friendlier companion lanes, and updated status handling so boards and cards feel way easier to understand and use.",
+        "🚀 MCP and agent tooling got sharper: smaller results, read-only/write/destructive tool labels, better guidance delivery, and cleaner app/connector behavior for agent workflows.",
+        "📚 A new versioned Quests guide/guidance flow landed, with source-based facts consolidated into a single skill and simpler ways to fetch the guide directly.",
+        "🗂️ The board and focused view got major polish: better stage/companion layouts, improved card grouping, clearer labels, hidden empty agent-only lanes, and more reliable focus/refresh behavior.",
+        "📝 Notes and logs are much more solid now: new block formats, grouped Log views, ordered entries, and better syncing between Craft, Things, Coda, and MCP note tools.",
+        "⏰ Date handling got a nice upgrade: shared calendar-based date logic, better deferral checks, and more reliable upcoming/scheduled date behavior across Things scripts.",
+        "🔐 Security Activity banners now show while Quests is active, including high-concern and remote-access cases, so important activity is much more visible.",
+        "🛠️ A bunch of small but important fixes landed too: cancelling and claiming quests behaves more consistently, lost/overdue work is handled better, and several board/action edge cases got tidied up."
+      ],
+      "entries": [
+        {
+          "category": "Added",
+          "text": "feat(playground): focused view, box selection and K/S/B keys on the stage board (BUN-370)"
+        },
+        {
+          "category": "Added",
+          "text": "feat(playground): rework the stage board to the companions layout (BUN-370)"
+        },
+        {
+          "category": "Added",
+          "text": "feat(release): move the Sparkle key into the 1Password Environment (BUN-381)"
+        },
+        {
+          "category": "Added",
+          "text": "feat(release): read release secrets from a 1Password Environment file (BUN-381)"
+        },
+        {
+          "category": "Fixed",
+          "text": "fix(playground): dragging a selected card moves the whole selection (BUN-370)"
+        },
+        {
+          "category": "Fixed",
+          "text": "fix(playground): reliable Command-click and drag-safe box selection (BUN-370)"
+        },
+        {
+          "category": "Fixed",
+          "text": "fix(playground): collapse zoomed-away cells and let cards open by accessibility (BUN-370)"
+        },
+        {
+          "category": "Internal",
+          "text": "BUN-394: drop the agent CLI; connector findings; three small fixes"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC §17.7: tool conventions and dispatch conventions for the mission tools"
+        },
+        {
+          "category": "Internal",
+          "text": "BUN-394: smaller MCP results"
+        },
+        {
+          "category": "Internal",
+          "text": "BUN-394: mark each MCP tool as read-only, write or destructive"
+        },
+        {
+          "category": "Internal",
+          "text": "BUN-394: serve the Quests guide with get_guide; the installed skill becomes a stub"
+        },
+        {
+          "category": "Internal",
+          "text": "BUN-394: generate agent guidance from per-source facts into a versioned Quests skill"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC §17.9, AGENTS: guidance in a versioned Quests skill; one process for adding or removing a source"
+        },
+        {
+          "category": "Internal",
+          "text": "BUN-394: accept Duet and Dot as agent app names"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC §15: M12 step tickets"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC §15: M12 steps, and dispatches cheap for companions to send"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC §17.12: overlapping work stays on the quest, unenforced; a follow-up prompt on the clipboard"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC/AGENTS: say dispatch, not report, for the defined thing"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: an overview mission per companion; Dot keeps its own list and takes skills"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: one Duet mission per channel, chosen Dot missions, and a companion skill"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC §17.12: Dot missions open codex://dots"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC/AGENTS: an overdue report is worked out on display, not a named state"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC §17.12: lost dispatches aren't recovered; cards show the latest one's age"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC §17.12: companions end Underway on request; only they change a mission's lane"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC §17.12: a started-work ping puts a mission in Underway until it goes quiet"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC §17.12: a mission, not a dispatch, is in Needs You"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC §17.12: one chip per kind of companion, named as the user knows it"
+        },
+        {
+          "category": "Internal",
+          "text": "AGENTS: tidy the Dispatch entry's punctuation"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC/AGENTS: current definitions only; the dispatch rename moves to history"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC/AGENTS: companions go on missions and send dispatches about them"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC §17.12: what Poody and Duet said about running, writes, links and cards"
+        },
+        {
+          "category": "Internal",
+          "text": "AGENTS: glossary keeps only terms the name doesn't explain (BUN-368)"
+        },
+        {
+          "category": "Internal",
+          "text": "Deprecate Linear as a source: trim it from SPEC and the glossary (BUN-368)"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC §15: M12 starts with a review of the MCP tooling (BUN-368)"
+        },
+        {
+          "category": "Internal",
+          "text": "Glossary: client agent, developer agent and agent guidance (BUN-368)"
+        },
+        {
+          "category": "Internal",
+          "text": "AGENTS: glossary as one line per term, rules left to SPEC (BUN-368)"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC §11.6: cards show their sync state (BUN-368, BUN-393)"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC/AGENTS: Another Day applies to Needs You quests (BUN-368, BUN-392)"
+        },
+        {
+          "category": "Internal",
+          "text": "AGENTS: one glossary, process rules moved from SPEC §14 (BUN-368)"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: cut finished-milestone and superseded text (BUN-368)"
+        },
+        {
+          "category": "Internal",
+          "text": "Document date handling in the payload contract and agent rules"
+        },
+        {
+          "category": "Internal",
+          "text": "Shift days with Calendar instead of 86,400-second blocks"
+        },
+        {
+          "category": "Internal",
+          "text": "Format and parse source days in one place"
+        },
+        {
+          "category": "Internal",
+          "text": "Build every Things script date with one shared AppleScript helper"
+        },
+        {
+          "category": "Internal",
+          "text": "Verify Things deferrals from the to-do's scheduled day"
+        },
+        {
+          "category": "Internal",
+          "text": "Verify a dated Things block in Upcoming instead of rolling it back"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.3 merged: SPEC status and plan"
+        },
+        {
+          "category": "Internal",
+          "text": "Tell agents to edit Craft descriptions through their own connector"
+        },
+        {
+          "category": "Internal",
+          "text": "Claiming an On Deck quest starts it; ending the claim gives it back"
+        },
+        {
+          "category": "Internal",
+          "text": "Retire send back; asks close only when someone closes them"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: the remote 502s are in the tunnel, before Quests"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: say where the remote MCP request log is"
+        },
+        {
+          "category": "Internal",
+          "text": "Log each remote MCP connection and tool call"
+        },
+        {
+          "category": "Internal",
+          "text": "Lock the focused view's note edits while one writes"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: note the remote MCP 502s seen in the M11.3 walkthrough"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: note the focused view's notes copy in the read/write review"
+        },
+        {
+          "category": "Internal",
+          "text": "Reload a quest's notes each time its focused view opens"
+        },
+        {
+          "category": "Internal",
+          "text": "Name a Claude Code chat's Log group by its session ID"
+        },
+        {
+          "category": "Internal",
+          "text": "Keep a confirmed stage over an older refresh read; fixed app names for agents"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.3: read Craft pages of Blocked and Needs You quests on refresh"
+        },
+        {
+          "category": "Internal",
+          "text": "Distinguish dispatch age from missed checks and record parchment design idea"
+        },
+        {
+          "category": "Internal",
+          "text": "Document Quick Capture, Queue interruptions, companion responsibilities and project dashboards"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.3 slice 5: docs, and one holder shape in MCP results"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.3 slice 4: board block reasons, ask Done and slot lines on cards"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.3 slice 3: claim, handoff, block and context MCP tools"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.3 slice 2: handoffs, block reasons and slot clears on the app model"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.3 slice 1: open and clear Over to you and Blocked slots with record lines"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.3 plan: slices and defaults"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC §17.11: the client-name check is deferred, not done in M11.9"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.9 merged: SPEC, plan and payload contracts"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.9 plan: old tool lists and where chat links open"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.9: Log group chat links open in Claude desktop when it's installed"
+        },
+        {
+          "category": "Internal",
+          "text": "Playground: say the stored-notes reader duplicates the app's on purpose"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC/plan: M11.9 built on its branch; deferrals and the notes conversion"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.9: the focused view shows the description, slots and grouped Log (BUN-366)"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.9: Craft notes in the new block format (BUN-366)"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.9: log the MCP client's name on connect"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.9: Things and Coda notes in the new format; MCP notes tools (BUN-366)"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.9 plan: convert Jon's notes in the slice 3 session"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.9: Over to you and Blocked slots in the focused view (BUN-366)"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.9: undated ## headings in the Log are lines of the group above"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.9: read and write the Log format in the app (BUN-366)"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.9: plan for the notes Log format (BUN-366)"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: slot work in the M11.9 and M11.3 steps; §17.11 handoff line"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.9a: focused view Log in the source's order, oldest at the top"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: blocking from the board needs a reason"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: Security Activity banners show while Quests is active (BUN-382)"
+        },
+        {
+          "category": "Internal",
+          "text": "M13.5: show Security Activity banners while Quests is active (BUN-382)"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.5: Things cancel clears Quests' tags, as Craft's does"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: cancelling clears Blocked; record lines without commas"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: settle handoffs and block reasons as notes slots"
+        },
+        {
+          "category": "Internal",
+          "text": "AGENTS: agents cancel only on the user's word"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: redraft handoffs around a stateful Over to you ask"
+        },
+        {
+          "category": "Internal",
+          "text": "M13.5: notify for High concern Security Activity (BUN-382)"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: agents cancel only on the user's word"
+        },
+        {
+          "category": "Internal",
+          "text": "M13.5: recognise access tokens from before a restart (BUN-382)"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: resumed-chat date marker and You group decided"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.6: leave Blocked quests out of the TRMNL update"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.5: confirm before cancelling; Craft cancel removes Quests' tags"
+        },
+        {
+          "category": "Internal",
+          "text": "M13.5: Security Activity for remote access (BUN-382)"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: draft handoffs per source (proposals for Jon)"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.6: retire Snooze"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.5: Cancelled stage for Things and Craft"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: Log in written order in the source; newest first only in the focused view"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: Log grouped per agent chat; notes before MCP tools"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.9a: focused view prototype with description and grouped Log"
+        },
+        {
+          "category": "Internal",
+          "text": "Completing a quest also clears Blocked"
+        },
+        {
+          "category": "Internal",
+          "text": "Needs You lane is agent-only: hidden when empty, no drops"
+        },
+        {
+          "category": "Internal",
+          "text": "SPEC: block reasons as Log entries (proposed after M11.9)"
+        },
+        {
+          "category": "Internal",
+          "text": "Dated blocks say Resurface instead of Until"
+        },
+        {
+          "category": "Internal",
+          "text": "Matrix test for the shared not-blocked and Human defaults"
+        },
+        {
+          "category": "Internal",
+          "text": "Docs and source summaries for Needs You, Blocked and the Craft Underway tag"
+        },
+        {
+          "category": "Internal",
+          "text": "Settings: Things tag setup checks and agent apps"
+        },
+        {
+          "category": "Internal",
+          "text": "Playground and board adapter refuse Needs You and Blocked for sources without markers"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.2: Needs You, Blocked and claims in the model and Things/Craft adapters"
+        },
+        {
+          "category": "Internal",
+          "text": "Stage board: Done lane as a log"
+        },
+        {
+          "category": "Internal",
+          "text": "Done lane keeps category, contexts and link; 3-day completion history"
+        },
+        {
+          "category": "Internal",
+          "text": "M11.10: stage board in the app, current board removed"
+        },
+        {
+          "category": "Internal",
+          "text": "Stage board: host state, New Quest sheet and hideable lanes"
+        },
+        {
+          "category": "Internal",
+          "text": "Stage board: no count on a category block with one quest"
+        },
+        {
+          "category": "Internal",
+          "text": "Stage board: click a card's context label to toggle the filter"
+        },
+        {
+          "category": "Internal",
+          "text": "Stage board: title first on every card"
+        },
+        {
+          "category": "Internal",
+          "text": "Stage board: one light grey for every category block"
+        },
+        {
+          "category": "Internal",
+          "text": "Stage board: group by category only; yellow dispatch cards"
+        },
+        {
+          "category": "Internal",
+          "text": "Stage board: lanes stack their own contexts, no row alignment"
+        },
+        {
+          "category": "Internal",
+          "text": "Stage board: group by context first, then flat categories"
+        },
+        {
+          "category": "Internal",
+          "text": "Stage board: drop source from cards, repeat category blocks per lane"
+        },
+        {
+          "category": "Internal",
+          "text": "Remove Touched By from the stage board"
+        },
+        {
+          "category": "Internal",
+          "text": "Drop Touched By from the spec; record raw Craft cancel shapes"
+        },
+        {
+          "category": "Internal",
+          "text": "Coda gets no M11 markers; raw Craft shapes move to M11.2 fixtures"
+        },
+        {
+          "category": "Internal",
+          "text": "Park Linear for M11: no M11 markers, shipping behaviour kept"
+        },
+        {
+          "category": "Internal",
+          "text": "Record M11.1 spike results per source (BUN-357)"
+        },
+        {
+          "category": "Internal",
+          "text": "Release scripts keep nothing they can rebuild"
+        },
+        {
+          "category": "Internal",
+          "text": "Add a local install script for running any branch as the everyday app"
+        },
+        {
+          "category": "Internal",
+          "text": "Spec: record the M11.10a stage board decisions (BUN-370)"
+        },
+        {
+          "category": "Internal",
+          "text": "Spec: name the tool needs_human_action"
+        },
+        {
+          "category": "Internal",
+          "text": "Spec: rename request_review to needs_action"
+        },
+        {
+          "category": "Internal",
+          "text": "Spec: align the stage board and milestones with the companions board"
+        },
+        {
+          "category": "Internal",
+          "text": "chore(release): v2026.12.19-1516 (build 19)"
+        },
+        {
+          "category": "Internal",
+          "text": "docs: propose a task queue and an optional quest timer (SPEC §7.6)"
+        }
+      ],
+      "downloadURLString": "https://github.com/jonzhan/quests-releases/releases/download/v2026.12.22-1754/Quests-2026.12.22.1754.zip",
+      "sparkleSignature": "l0pANyGoiQz8l9EO0wWq2Sk3aPJUMNL9GjChUTTm1taD7smkhLO6XoUXTVC4Ip4xKxLj95DReEskT4hBecqWAg=="
+    },
     {
       "version": "2026.12.19.1516",
       "buildNumber": "19",

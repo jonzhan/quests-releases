@@ -5,7 +5,167 @@
     <link>https://github.com/jonzhan/quests-releases/releases</link>
     <description>Quests release updates</description>
     <language>en</language>
-    <pubDate>Sat, 19 Dec 2026 07:19:06 +0000</pubDate>
+    <pubDate>Tue, 22 Dec 2026 09:56:42 +0000</pubDate>
+    <item>
+      <title>Release 2026.12.22.1754 (build 20)</title>
+      <pubDate>Tue, 22 Dec 2026 09:56:42 +0800</pubDate>
+      <description><![CDATA[<h3>Summary</h3>
+<ul>
+<li>🐷✨ Quests got a big glow-up: clearer mission/dispatch terminology, friendlier companion lanes, and updated status handling so boards and cards feel way easier to understand and use.</li>
+<li>🚀 MCP and agent tooling got sharper: smaller results, read-only/write/destructive tool labels, better guidance delivery, and cleaner app/connector behavior for agent workflows.</li>
+<li>📚 A new versioned Quests guide/guidance flow landed, with source-based facts consolidated into a single skill and simpler ways to fetch the guide directly.</li>
+<li>🗂️ The board and focused view got major polish: better stage/companion layouts, improved card grouping, clearer labels, hidden empty agent-only lanes, and more reliable focus/refresh behavior.</li>
+<li>📝 Notes and logs are much more solid now: new block formats, grouped Log views, ordered entries, and better syncing between Craft, Things, Coda, and MCP note tools.</li>
+<li>⏰ Date handling got a nice upgrade: shared calendar-based date logic, better deferral checks, and more reliable upcoming/scheduled date behavior across Things scripts.</li>
+<li>🔐 Security Activity banners now show while Quests is active, including high-concern and remote-access cases, so important activity is much more visible.</li>
+<li>🛠️ A bunch of small but important fixes landed too: cancelling and claiming quests behaves more consistently, lost/overdue work is handled better, and several board/action edge cases got tidied up.</li>
+</ul>
+<h3>Details</h3>
+<ul>
+<li><strong>[Added]</strong> feat(playground): focused view, box selection and K/S/B keys on the stage board (BUN-370)</li>
+<li><strong>[Added]</strong> feat(playground): rework the stage board to the companions layout (BUN-370)</li>
+<li><strong>[Added]</strong> feat(release): move the Sparkle key into the 1Password Environment (BUN-381)</li>
+<li><strong>[Added]</strong> feat(release): read release secrets from a 1Password Environment file (BUN-381)</li>
+<li><strong>[Fixed]</strong> fix(playground): dragging a selected card moves the whole selection (BUN-370)</li>
+<li><strong>[Fixed]</strong> fix(playground): reliable Command-click and drag-safe box selection (BUN-370)</li>
+<li><strong>[Fixed]</strong> fix(playground): collapse zoomed-away cells and let cards open by accessibility (BUN-370)</li>
+<li><strong>[Internal]</strong> BUN-394: drop the agent CLI; connector findings; three small fixes</li>
+<li><strong>[Internal]</strong> SPEC §17.7: tool conventions and dispatch conventions for the mission tools</li>
+<li><strong>[Internal]</strong> BUN-394: smaller MCP results</li>
+<li><strong>[Internal]</strong> BUN-394: mark each MCP tool as read-only, write or destructive</li>
+<li><strong>[Internal]</strong> BUN-394: serve the Quests guide with get_guide; the installed skill becomes a stub</li>
+<li><strong>[Internal]</strong> BUN-394: generate agent guidance from per-source facts into a versioned Quests skill</li>
+<li><strong>[Internal]</strong> SPEC §17.9, AGENTS: guidance in a versioned Quests skill; one process for adding or removing a source</li>
+<li><strong>[Internal]</strong> BUN-394: accept Duet and Dot as agent app names</li>
+<li><strong>[Internal]</strong> SPEC §15: M12 step tickets</li>
+<li><strong>[Internal]</strong> SPEC §15: M12 steps, and dispatches cheap for companions to send</li>
+<li><strong>[Internal]</strong> SPEC §17.12: overlapping work stays on the quest, unenforced; a follow-up prompt on the clipboard</li>
+<li><strong>[Internal]</strong> SPEC/AGENTS: say dispatch, not report, for the defined thing</li>
+<li><strong>[Internal]</strong> SPEC: an overview mission per companion; Dot keeps its own list and takes skills</li>
+<li><strong>[Internal]</strong> SPEC: one Duet mission per channel, chosen Dot missions, and a companion skill</li>
+<li><strong>[Internal]</strong> SPEC §17.12: Dot missions open codex://dots</li>
+<li><strong>[Internal]</strong> SPEC/AGENTS: an overdue report is worked out on display, not a named state</li>
+<li><strong>[Internal]</strong> SPEC §17.12: lost dispatches aren&#39;t recovered; cards show the latest one&#39;s age</li>
+<li><strong>[Internal]</strong> SPEC §17.12: companions end Underway on request; only they change a mission&#39;s lane</li>
+<li><strong>[Internal]</strong> SPEC §17.12: a started-work ping puts a mission in Underway until it goes quiet</li>
+<li><strong>[Internal]</strong> SPEC §17.12: a mission, not a dispatch, is in Needs You</li>
+<li><strong>[Internal]</strong> SPEC §17.12: one chip per kind of companion, named as the user knows it</li>
+<li><strong>[Internal]</strong> AGENTS: tidy the Dispatch entry&#39;s punctuation</li>
+<li><strong>[Internal]</strong> SPEC/AGENTS: current definitions only; the dispatch rename moves to history</li>
+<li><strong>[Internal]</strong> SPEC/AGENTS: companions go on missions and send dispatches about them</li>
+<li><strong>[Internal]</strong> SPEC §17.12: what Poody and Duet said about running, writes, links and cards</li>
+<li><strong>[Internal]</strong> AGENTS: glossary keeps only terms the name doesn&#39;t explain (BUN-368)</li>
+<li><strong>[Internal]</strong> Deprecate Linear as a source: trim it from SPEC and the glossary (BUN-368)</li>
+<li><strong>[Internal]</strong> SPEC §15: M12 starts with a review of the MCP tooling (BUN-368)</li>
+<li><strong>[Internal]</strong> Glossary: client agent, developer agent and agent guidance (BUN-368)</li>
+<li><strong>[Internal]</strong> AGENTS: glossary as one line per term, rules left to SPEC (BUN-368)</li>
+<li><strong>[Internal]</strong> SPEC §11.6: cards show their sync state (BUN-368, BUN-393)</li>
+<li><strong>[Internal]</strong> SPEC/AGENTS: Another Day applies to Needs You quests (BUN-368, BUN-392)</li>
+<li><strong>[Internal]</strong> AGENTS: one glossary, process rules moved from SPEC §14 (BUN-368)</li>
+<li><strong>[Internal]</strong> SPEC: cut finished-milestone and superseded text (BUN-368)</li>
+<li><strong>[Internal]</strong> Document date handling in the payload contract and agent rules</li>
+<li><strong>[Internal]</strong> Shift days with Calendar instead of 86,400-second blocks</li>
+<li><strong>[Internal]</strong> Format and parse source days in one place</li>
+<li><strong>[Internal]</strong> Build every Things script date with one shared AppleScript helper</li>
+<li><strong>[Internal]</strong> Verify Things deferrals from the to-do&#39;s scheduled day</li>
+<li><strong>[Internal]</strong> Verify a dated Things block in Upcoming instead of rolling it back</li>
+<li><strong>[Internal]</strong> M11.3 merged: SPEC status and plan</li>
+<li><strong>[Internal]</strong> Tell agents to edit Craft descriptions through their own connector</li>
+<li><strong>[Internal]</strong> Claiming an On Deck quest starts it; ending the claim gives it back</li>
+<li><strong>[Internal]</strong> Retire send back; asks close only when someone closes them</li>
+<li><strong>[Internal]</strong> SPEC: the remote 502s are in the tunnel, before Quests</li>
+<li><strong>[Internal]</strong> SPEC: say where the remote MCP request log is</li>
+<li><strong>[Internal]</strong> Log each remote MCP connection and tool call</li>
+<li><strong>[Internal]</strong> Lock the focused view&#39;s note edits while one writes</li>
+<li><strong>[Internal]</strong> SPEC: note the remote MCP 502s seen in the M11.3 walkthrough</li>
+<li><strong>[Internal]</strong> SPEC: note the focused view&#39;s notes copy in the read/write review</li>
+<li><strong>[Internal]</strong> Reload a quest&#39;s notes each time its focused view opens</li>
+<li><strong>[Internal]</strong> Name a Claude Code chat&#39;s Log group by its session ID</li>
+<li><strong>[Internal]</strong> Keep a confirmed stage over an older refresh read; fixed app names for agents</li>
+<li><strong>[Internal]</strong> M11.3: read Craft pages of Blocked and Needs You quests on refresh</li>
+<li><strong>[Internal]</strong> Distinguish dispatch age from missed checks and record parchment design idea</li>
+<li><strong>[Internal]</strong> Document Quick Capture, Queue interruptions, companion responsibilities and project dashboards</li>
+<li><strong>[Internal]</strong> M11.3 slice 5: docs, and one holder shape in MCP results</li>
+<li><strong>[Internal]</strong> M11.3 slice 4: board block reasons, ask Done and slot lines on cards</li>
+<li><strong>[Internal]</strong> M11.3 slice 3: claim, handoff, block and context MCP tools</li>
+<li><strong>[Internal]</strong> M11.3 slice 2: handoffs, block reasons and slot clears on the app model</li>
+<li><strong>[Internal]</strong> M11.3 slice 1: open and clear Over to you and Blocked slots with record lines</li>
+<li><strong>[Internal]</strong> M11.3 plan: slices and defaults</li>
+<li><strong>[Internal]</strong> SPEC §17.11: the client-name check is deferred, not done in M11.9</li>
+<li><strong>[Internal]</strong> M11.9 merged: SPEC, plan and payload contracts</li>
+<li><strong>[Internal]</strong> M11.9 plan: old tool lists and where chat links open</li>
+<li><strong>[Internal]</strong> M11.9: Log group chat links open in Claude desktop when it&#39;s installed</li>
+<li><strong>[Internal]</strong> Playground: say the stored-notes reader duplicates the app&#39;s on purpose</li>
+<li><strong>[Internal]</strong> SPEC/plan: M11.9 built on its branch; deferrals and the notes conversion</li>
+<li><strong>[Internal]</strong> M11.9: the focused view shows the description, slots and grouped Log (BUN-366)</li>
+<li><strong>[Internal]</strong> M11.9: Craft notes in the new block format (BUN-366)</li>
+<li><strong>[Internal]</strong> M11.9: log the MCP client&#39;s name on connect</li>
+<li><strong>[Internal]</strong> M11.9: Things and Coda notes in the new format; MCP notes tools (BUN-366)</li>
+<li><strong>[Internal]</strong> M11.9 plan: convert Jon&#39;s notes in the slice 3 session</li>
+<li><strong>[Internal]</strong> M11.9: Over to you and Blocked slots in the focused view (BUN-366)</li>
+<li><strong>[Internal]</strong> M11.9: undated ## headings in the Log are lines of the group above</li>
+<li><strong>[Internal]</strong> M11.9: read and write the Log format in the app (BUN-366)</li>
+<li><strong>[Internal]</strong> M11.9: plan for the notes Log format (BUN-366)</li>
+<li><strong>[Internal]</strong> SPEC: slot work in the M11.9 and M11.3 steps; §17.11 handoff line</li>
+<li><strong>[Internal]</strong> M11.9a: focused view Log in the source&#39;s order, oldest at the top</li>
+<li><strong>[Internal]</strong> SPEC: blocking from the board needs a reason</li>
+<li><strong>[Internal]</strong> SPEC: Security Activity banners show while Quests is active (BUN-382)</li>
+<li><strong>[Internal]</strong> M13.5: show Security Activity banners while Quests is active (BUN-382)</li>
+<li><strong>[Internal]</strong> M11.5: Things cancel clears Quests&#39; tags, as Craft&#39;s does</li>
+<li><strong>[Internal]</strong> SPEC: cancelling clears Blocked; record lines without commas</li>
+<li><strong>[Internal]</strong> SPEC: settle handoffs and block reasons as notes slots</li>
+<li><strong>[Internal]</strong> AGENTS: agents cancel only on the user&#39;s word</li>
+<li><strong>[Internal]</strong> SPEC: redraft handoffs around a stateful Over to you ask</li>
+<li><strong>[Internal]</strong> M13.5: notify for High concern Security Activity (BUN-382)</li>
+<li><strong>[Internal]</strong> SPEC: agents cancel only on the user&#39;s word</li>
+<li><strong>[Internal]</strong> M13.5: recognise access tokens from before a restart (BUN-382)</li>
+<li><strong>[Internal]</strong> SPEC: resumed-chat date marker and You group decided</li>
+<li><strong>[Internal]</strong> M11.6: leave Blocked quests out of the TRMNL update</li>
+<li><strong>[Internal]</strong> M11.5: confirm before cancelling; Craft cancel removes Quests&#39; tags</li>
+<li><strong>[Internal]</strong> M13.5: Security Activity for remote access (BUN-382)</li>
+<li><strong>[Internal]</strong> SPEC: draft handoffs per source (proposals for Jon)</li>
+<li><strong>[Internal]</strong> M11.6: retire Snooze</li>
+<li><strong>[Internal]</strong> M11.5: Cancelled stage for Things and Craft</li>
+<li><strong>[Internal]</strong> SPEC: Log in written order in the source; newest first only in the focused view</li>
+<li><strong>[Internal]</strong> SPEC: Log grouped per agent chat; notes before MCP tools</li>
+<li><strong>[Internal]</strong> M11.9a: focused view prototype with description and grouped Log</li>
+<li><strong>[Internal]</strong> Completing a quest also clears Blocked</li>
+<li><strong>[Internal]</strong> Needs You lane is agent-only: hidden when empty, no drops</li>
+<li><strong>[Internal]</strong> SPEC: block reasons as Log entries (proposed after M11.9)</li>
+<li><strong>[Internal]</strong> Dated blocks say Resurface instead of Until</li>
+<li><strong>[Internal]</strong> Matrix test for the shared not-blocked and Human defaults</li>
+<li><strong>[Internal]</strong> Docs and source summaries for Needs You, Blocked and the Craft Underway tag</li>
+<li><strong>[Internal]</strong> Settings: Things tag setup checks and agent apps</li>
+<li><strong>[Internal]</strong> Playground and board adapter refuse Needs You and Blocked for sources without markers</li>
+<li><strong>[Internal]</strong> M11.2: Needs You, Blocked and claims in the model and Things/Craft adapters</li>
+<li><strong>[Internal]</strong> Stage board: Done lane as a log</li>
+<li><strong>[Internal]</strong> Done lane keeps category, contexts and link; 3-day completion history</li>
+<li><strong>[Internal]</strong> M11.10: stage board in the app, current board removed</li>
+<li><strong>[Internal]</strong> Stage board: host state, New Quest sheet and hideable lanes</li>
+<li><strong>[Internal]</strong> Stage board: no count on a category block with one quest</li>
+<li><strong>[Internal]</strong> Stage board: click a card&#39;s context label to toggle the filter</li>
+<li><strong>[Internal]</strong> Stage board: title first on every card</li>
+<li><strong>[Internal]</strong> Stage board: one light grey for every category block</li>
+<li><strong>[Internal]</strong> Stage board: group by category only; yellow dispatch cards</li>
+<li><strong>[Internal]</strong> Stage board: lanes stack their own contexts, no row alignment</li>
+<li><strong>[Internal]</strong> Stage board: group by context first, then flat categories</li>
+<li><strong>[Internal]</strong> Stage board: drop source from cards, repeat category blocks per lane</li>
+<li><strong>[Internal]</strong> Remove Touched By from the stage board</li>
+<li><strong>[Internal]</strong> Drop Touched By from the spec; record raw Craft cancel shapes</li>
+<li><strong>[Internal]</strong> Coda gets no M11 markers; raw Craft shapes move to M11.2 fixtures</li>
+<li><strong>[Internal]</strong> Park Linear for M11: no M11 markers, shipping behaviour kept</li>
+<li><strong>[Internal]</strong> Record M11.1 spike results per source (BUN-357)</li>
+<li><strong>[Internal]</strong> Release scripts keep nothing they can rebuild</li>
+<li><strong>[Internal]</strong> Add a local install script for running any branch as the everyday app</li>
+<li><strong>[Internal]</strong> Spec: record the M11.10a stage board decisions (BUN-370)</li>
+<li><strong>[Internal]</strong> Spec: name the tool needs_human_action</li>
+<li><strong>[Internal]</strong> Spec: rename request_review to needs_action</li>
+<li><strong>[Internal]</strong> Spec: align the stage board and milestones with the companions board</li>
+<li><strong>[Internal]</strong> chore(release): v2026.12.19-1516 (build 19)</li>
+<li><strong>[Internal]</strong> docs: propose a task queue and an optional quest timer (SPEC §7.6)</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/jonzhan/quests-releases/releases/download/v2026.12.22-1754/Quests-2026.12.22.1754.zip" sparkle:version="20" sparkle:shortVersionString="2026.12.22.1754" sparkle:edSignature="l0pANyGoiQz8l9EO0wWq2Sk3aPJUMNL9GjChUTTm1taD7smkhLO6XoUXTVC4Ip4xKxLj95DReEskT4hBecqWAg==" type="application/octet-stream"/>
+    </item>
     <item>
       <title>Release 2026.12.19.1516 (build 19)</title>
       <pubDate>Sat, 19 Dec 2026 07:19:06 +0800</pubDate>
